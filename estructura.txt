@@ -1,0 +1,31 @@
+
+api-health-monitor/
+├── app/
+│   ├── models/
+│   │   ├── api_model.py
+│   │   └── check_model.py
+│   ├── routes/
+│   │   └── api_routes.py
+│   ├── scheduler/
+│   │   └── monitor_job.py
+│   ├── services/
+│   │   └── checker.py
+│   ├── config.py
+│   ├── database.py
+│   └── main.py
+├── dashboard/
+│   └── dashboard.py
+├── docker/
+├── venv/ (entorno virtual)
+│   ├── bin/
+│   ├── etc/
+│   ├── include/
+│   ├── lib/
+│   ├── lib64/
+│   ├── share/
+│   └── pyvenv.cfg
+├── .env
+├── .gitignore
+├── docker-compose.yml
+├── README.md
+└── requirements.txt
