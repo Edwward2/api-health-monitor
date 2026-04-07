@@ -1,4 +1,3 @@
-
 api-health-monitor/
 ├── app/
 │   ├── models/
@@ -10,13 +9,15 @@ api-health-monitor/
 │   │   └── monitor_job.py
 │   ├── services/
 │   │   └── checker.py
-│   ├── config.py
 │   ├── database.py
 │   └── main.py
-├── dashboard/
-│   └── dashboard.py
-├── docker/
-├── venv/ (entorno virtual)
+├── dashboard/              # (Carpeta vacía en la imagen)
+├── docker/                 # (Carpeta vacía en la imagen)
+├── schemas/
+│   └── api_schema.py
+├── tests/
+│   └── tests_api.py
+├── venv/
 │   ├── bin/
 │   ├── etc/
 │   ├── include/
@@ -27,5 +28,66 @@ api-health-monitor/
 ├── .env
 ├── .gitignore
 ├── docker-compose.yml
+├── Dockerfile
+├── estructura.txt          # El archivo que tienes abierto en la imagen
 ├── README.md
 └── requirements.txt
+main.py
+iniciar FastAPI
+crear tablas
+registrar rutas
+iniciar scheduler
+
+database.py
+Configura la conexión a la base de datos.
+Define:
+engine
+SessionLocal
+Base
+Permite que SQLAlchemy se conecte a PostgreSQL.
+
+api_model.py
+Define la tabla:
+apis
+Guarda:
+id
+name
+url
+
+check_model.py
+Define la tabla:
+api_checks
+Guarda resultados del monitoreo.
+status
+latency
+created_at
+
+api_routes.py
+Define los endpoints HTTP.
+Ejemplo:
+POST /api
+GET /checks
+
+checker.py
+Aquí ocurre el monitoreo real.
+Proceso:
+leer APIs
+↓
+hacer request HTTP
+↓
+medir latencia
+↓
+guardar resultado
+
+monitor_job.py
+Programa el monitoreo automático.
+Usa APScheduler.
+Ejecuta:
+check_apis()
+cada minuto.
+
+tests.py
+Este test verifica que el endpoint /health
+responda correctamente.
+
+

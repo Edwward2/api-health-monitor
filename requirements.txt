@@ -1,5 +1,5 @@
 fastapi
-uvicorn
+uvicorn[standard]
 requests
 psycopg2-binary
 sqlalchemy
@@ -7,3 +7,6 @@ python-dotenv
 apscheduler
 pandas
 streamlit
+pytest
+pydantic
+httpx

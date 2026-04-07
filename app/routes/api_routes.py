@@ -18,6 +18,9 @@ from app.database import SessionLocal
 # Importa el modelo de base de datos que representa la tabla "apis"
 from app.models.api_model import API
 
+from app.models.check_model import APIcheck
+
+from app.schemas.api_schema import ApiCreate
 
 # Crea un router donde se registrarán los endpoints de este módulo
 router = APIRouter()
@@ -33,14 +36,20 @@ def get_db():
     db = SessionLocal()
 
     try:
-        # Entrega la sesión al endpoint que la solicitó yieldconvierte funcione en generador
+        # Entrega la sesión al endpoint que la solicitó yield convierte funcione en generador
         yield db
 
     finally:
         # Cierra la conexión después de usarla
         db.close()
 
+@router.get("/checks")
+def get_checks(db: Session = Depends(get_db)):
 
+    checks = db.query(APIcheck).all()
+
+
+    return checks 
 @router.post("/api")
 def create_api(name: str, url: str, db: Session = Depends(get_db)):
     """
