@@ -1,42 +1,45 @@
 """
-Este módulo define el modelo de base de datos que guarda los resultados
-de los chequeos realizados a las APIs registradas.
+Modelo de datos para almacenar los resultados
+de los chequeos realizados a las APIs.
 """
 
-# Tipos de columnas de SQLAlchemy para definir la estructura de la tabla
-from sqlalchemy import Column, Integer, Float, DateTime, ForeignKey
-
-# Librería estándar para manejar fechas y horas
 from datetime import datetime
 
-# Clase base donde SQLAlchemy registra todos los modelos
+from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer
+
 from app.database import Base
 
 
 class APIcheck(Base):
     """
-    Modelo que representa la tabla 'api_checks'.
-
-    Cada fila de esta tabla guarda el resultado de una verificación
-    realizada a una API registrada en el sistema.
+    Representa un registro de monitoreo de una API.
     """
 
-    # Nombre de la tabla en la base de datos
     __tablename__ = "api_checks"
 
-    # Identificador único del registro
-    id = Column(Integer, primary_key=True)
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
-    # ID de la API que fue chequeada
-    # ForeignKey conecta esta tabla con la tabla "apis"
-    api_id = Column(Integer, ForeignKey("apis.id"))
+    api_id = Column(
+        Integer,
+        ForeignKey("apis.id"),
+        nullable=False
+    )
 
-    # Código de estado HTTP devuelto por la API
-    status = Column(Integer)
+    status = Column(
+        Integer,
+        nullable=False
+    )
 
-    # Tiempo de respuesta de la API (latencia) en segundos
-    latency = Column(Float)
+    latency = Column(
+        Float,
+        nullable=False
+    )
 
-    # Fecha y hora en que se realizó el chequeo
-    # default=datetime.utcnow guarda automáticamente la hora actual
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
