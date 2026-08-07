@@ -37,7 +37,24 @@ def get_checks(db: Session = Depends(get_db)):
     Obtiene todos los registros de chequeos realizados.
     """
 
-    return db.query(APIcheck).all()
+    results = (
+        db.query(APIcheck, API)
+        .join(API, APIcheck.api_id == API.id)
+        .all()
+    )
+
+    return [
+        {
+            "id": check.id,
+            "api_id": check.api_id,
+            "api_name": api.name,
+            "api_url": api.url,
+            "status": check.status,
+            "latency": check.latency,
+            "created_at": check.created_at
+        }
+        for check, api in results
+    ]
 
 
 @router.post("/api")
